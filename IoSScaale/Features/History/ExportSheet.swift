@@ -142,7 +142,7 @@ struct ExportSheet: View {
             return
         }
 
-        let fileName = "ios_scale_export_\(formattedDate())"
+        let fileName = "ios_scale_export_\(participantIdentifier())_\(formattedDate())"
         if let url = ExportService.writeToTempFile(data: data, fileName: fileName, format: selectedFormat) {
             exportURL = url
             errorMessage = nil
@@ -150,7 +150,17 @@ struct ExportSheet: View {
             errorMessage = "Unable to save export file. Please check storage permissions."
         }
     }
-    
+
+    /// Returns a filename-safe participant identifier.
+    /// Uses the shared code if all sessions have the same one, otherwise "all".
+    private func participantIdentifier() -> String {
+        let codes = Set(sessions.map { $0.participantCode.isEmpty ? "Guest" : $0.participantCode })
+        let raw = codes.count == 1 ? codes.first! : "all"
+        return raw
+            .replacingOccurrences(of: " ", with: "_")
+            .filter { $0.isLetter || $0.isNumber || $0 == "_" || $0 == "-" }
+    }
+
     private func formattedDate() -> String {
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd_HHmmss"
