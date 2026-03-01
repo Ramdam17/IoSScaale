@@ -1,6 +1,6 @@
 # IoSScaale
 
-An iOS app for administering the **IoS Scale** (Impact of Symptoms Scale) in clinical or research settings.
+An iOS app for administering the **IoS Scale** (Inclusion of the Other in the Self) in neurophenomenology research settings.
 
 ## Features
 
